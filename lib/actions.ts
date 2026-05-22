@@ -380,7 +380,7 @@ export async function sendOrderNumberEmail(orderNumber: string): Promise<OrderNu
     return {
       ok: true,
       sent: true,
-      message: "Order number email was sent to your email.",
+      message: "Order number was sent to your email.",
     };
   } catch (error) {
     await client.query("ROLLBACK").catch(() => undefined);
