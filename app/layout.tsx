@@ -30,6 +30,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <div className="fixed top-0 left-0 z-50 flex h-[20px] w-full items-center justify-center bg-red-400 px-3 text-center text-[11px] font-semibold text-white sm:text-sm">
+          Demo website. Use test payment details at checkout.
+        </div>
         <Header />
         {children}
         <Footer />

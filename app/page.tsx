@@ -39,22 +39,17 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <>
-      <div className="fixed top-0 left-0 z-50 flex h-[20px] w-full items-center justify-center bg-red-400 px-3 text-center text-[11px] font-semibold text-white sm:text-sm">
-        Demo website. Use test payment details at checkout.
-      </div>
-      <main className="min-h-screen">
-        <Hero />
-        <Trust />
-        <BigWhy />
-        <BuyProduct />
-        <FAQ />
-        <SizingExplanation />
-        <ProblemSolving />
-        <WhoIsThisFor />
-        <FinalCTA />
-        <ContactSection />
-      </main>
-    </>
+    <main className="min-h-screen">
+      <Hero />
+      <Trust />
+      <BigWhy />
+      <BuyProduct />
+      <FAQ />
+      <SizingExplanation />
+      <ProblemSolving />
+      <WhoIsThisFor />
+      <FinalCTA />
+      <ContactSection />
+    </main>
   );
 }

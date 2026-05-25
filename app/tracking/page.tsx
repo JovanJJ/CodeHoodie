@@ -38,7 +38,7 @@ export default async function TrackingPage(props: {
   ];
 
   return (
-    <div className="flex min-h-screen flex-col items-center py-16 bg-[#fafafa] px-4 text-[#6B403C]">
+    <div className="flex min-h-screen flex-col items-center pt-35 bg-[#fafafa] px-4 text-[#6B403C]">
       <div className="w-full max-w-5xl">
         <h1 className="mb-8 text-center text-3xl font-bold text-[#6B403C]">Order Tracking</h1>
 
