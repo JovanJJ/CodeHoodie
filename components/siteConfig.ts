@@ -1,4 +1,4 @@
-export const SITE_NAME = "Code Hoodie";
+export const SITE_NAME = "JJ store";
 
 export const NAV_LINKS = [
   { href: "#home", label: "home" },

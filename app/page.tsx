@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: `${SITE_NAME} | Essential Everyday Hoodie`,
   description: "Experience comfort you'll want every day with the Essential Everyday Hoodie. Available in Midnight Black, Ocean Blue, Steel Gray, and Forest Green. Featuring a soft brushed interior feel, relaxed everyday fit, and lightweight warmth without bulk.",
   keywords: [
-    "Code Hoodie",
+    "Hoodie",
     "Essential Everyday Hoodie",
     "comfortable hoodie",
     "relaxed fit hoodie",

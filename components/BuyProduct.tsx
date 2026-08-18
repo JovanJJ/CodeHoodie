@@ -50,7 +50,7 @@ const sizes = [
   "S", "M", "L", "XL"
 ]
 
-const productName = "COOFANDY Mens 100% Cotton T-Shirts";
+const productName = "Mens 100% Cotton HOODIE";
 const productPrice = "$19.99";
 
 export default function BuyProduct() {
