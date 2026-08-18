@@ -4,6 +4,8 @@ import nodemailer from "nodemailer";
 import { Pool } from "pg";
 import Stripe from "stripe";
 
+const SITE_URL = process.env.SITE_URL ?? "https://jj-store-hoodie.vercel.app";
+
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: {
@@ -211,7 +213,8 @@ export async function fetchOrderStatus(orderNumber: string) {
     const res = await pool.query(sql, [orderNumber]);
     const status = res.rows[0];
     return { success: true, orderStatus: status }
-  } catch {
+  } catch (error) {
+    console.error("fetchOrderStatus failed:", error);
     return { success: false, message: "Something went wrong, please try again later" }
   }
 };
@@ -362,7 +365,7 @@ export async function sendOrderNumberEmail(orderNumber: string): Promise<OrderNu
           <p style="font-size: 20px; font-weight: 700; letter-spacing: 0.04em;">
             ${escapeHtml(order.order_number)}
           </p>
-          <p>You can use this number to track your order on our website, <a href="https://code-hoodie.vercel.app/tracking">Track on this link</a></p>
+          <p>You can use this number to track your order on our website, <a href="${SITE_URL}/tracking">Track on this link</a></p>
         </div>
       `,
     });

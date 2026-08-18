@@ -10,12 +10,16 @@ export default async function TrackingPage(props: {
   const orderNumber = searchParams.orderNumber as string | undefined;
 
   let currentStatus: OrderStatus = "PAID";
+  let lookupMessage: string | null = null;
 
   if (orderNumber) {
-    const { success, orderStatus } = await fetchOrderStatus(orderNumber);
-    console.log(orderStatus)
-    if (success && orderStatus?.status) {
-      currentStatus = orderStatus.status as OrderStatus;
+    const result = await fetchOrderStatus(orderNumber);
+    if (result.success && result.orderStatus?.status) {
+      currentStatus = result.orderStatus.status as OrderStatus;
+    } else {
+      lookupMessage = result.success
+        ? "Order was not found. Check the order number and try again."
+        : "Something went wrong, please try again later.";
     }
   }
 
@@ -59,6 +63,11 @@ export default async function TrackingPage(props: {
           {orderNumber && currentStatus === "PROCESSING" && (
             <p className="mt-4 text-center text-sm text-gray-500">
               Showing tracking for: <span className="font-semibold">{orderNumber}</span>
+            </p>
+          )}
+          {lookupMessage && (
+            <p className="mt-4 rounded-xl bg-[#f21137]/10 px-4 py-3 text-center text-sm font-bold text-[#f21137]">
+              {lookupMessage}
             </p>
           )}
         </div>
